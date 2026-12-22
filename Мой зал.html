@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Мой зал</title>
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap">
+<style>
+:root{--bg:#000;--surface:#0e0e10;--ink:#f5f3ee;--muted:#8e8c87;--line:#232326;--accent:#d9b56c;--on:#14100a;--ok:#4fd6a8;--bad:#ff8a80;--display:'Unbounded',system-ui,sans-serif;color-scheme:dark}
+:root[data-theme=light]{--bg:#f4f2ed;--surface:#fff;--ink:#15140f;--muted:#6d6a62;--line:#e6e2d8;--accent:#8a6a22;--on:#fff;--ok:#0b7a57;--bad:#c2413b;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px 'Golos Text',-apple-system,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:active{transform:scale(.95)}button:disabled{opacity:.45}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px calc(env(safe-area-inset-bottom,0px) + 110px)}
+h1,h2,h3{margin:0}h2{font:600 18px var(--display)}h3{font-size:16px}
+.page{animation:rise .3s ease}@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:10px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.hello{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:600}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:700;overflow:hidden;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover}.avatar.big{width:104px;height:104px;font-size:38px;margin:0 auto}
+.hero{background:var(--hero);color:#fff;border-radius:28px;padding:20px;text-align:center}
+.ring{position:relative;width:min(230px,70vw);margin:8px auto}
+.ring svg{width:100%;transform:rotate(-90deg);display:block}
+.ring circle{fill:none;stroke-width:12;stroke:#ffffff2b}
+.ring .fg{stroke:#8ff0c9;stroke-linecap:round;transition:stroke-dashoffset .25s linear,stroke .3s}
+.ring.rest .fg{stroke:#ffd166}
+.ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font:600 46px var(--display);font-variant-numeric:tabular-nums}
+.total{font-size:14px;opacity:.9}.total b{font:600 20px var(--display);display:block;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;margin-top:12px}.row>*{flex:1}
+.hero button{background:#ffffff24;border-radius:14px;padding:13px 4px;font-weight:600}
+.hero button.main{background:#fff;color:#2b2a78}
+.btn{display:block;width:100%;padding:14px;border-radius:16px;font-weight:600;background:var(--surface);border:1px solid var(--line)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.btn.danger{color:var(--bad)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.head>*:first-child{min-width:0;overflow-wrap:anywhere}
+.mini{min-width:44px;height:44px;border-radius:13px;background:var(--line);font-weight:700}
+.set{display:grid;grid-template-columns:22px 1.5fr 1fr 44px 32px;gap:6px;align-items:center;margin-top:8px}
+.set.done input{border-color:var(--ok)}
+.set .tick{height:44px;border-radius:13px;border:2px solid var(--line);color:transparent;font-weight:700}
+.set.done .tick{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.cols{font-size:12px;color:var(--muted)}
+input:not([type=checkbox]):not([type=file]),textarea{display:block;width:100%;min-width:0;padding:11px;border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--ink);font-size:17px}
+.set input{text-align:center;padding:10px 2px!important}
+label{display:block;font-size:13px;color:var(--muted)}label input,label textarea{margin-top:4px}
+.switch{display:flex;justify-content:space-between;align-items:center;font-size:16px;color:var(--ink)}.switch input{width:26px;height:26px}
+.muted{color:var(--muted);font-size:14px}.bad{color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:8px 13px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-size:14px}
+.chips [aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.grid7 small{color:var(--muted)}
+.day{aspect-ratio:1;border-radius:12px;border:2px solid transparent}
+.day.plan{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.day.did{background:var(--ok);color:var(--surface);font-weight:700}
+.day.today{border-color:var(--muted)}.day[aria-pressed=true]{border-color:var(--ink)}
+.chart{display:block;width:100%;height:auto;margin-top:8px}.chart text{fill:var(--muted);font-size:11px}
+.chart .draw{stroke-dasharray:1;animation:draw .9s ease both}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stats .card{padding:12px 8px;text-align:center}.stats b{display:block;font:600 18px var(--display);overflow-wrap:anywhere}.stats small{color:var(--muted);font-size:12px}
+.tabbar{position:fixed;left:16px;right:16px;max-width:488px;margin:0 auto;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:6px;box-shadow:0 8px 24px #0002;z-index:3}
+.tabbar button{padding:8px 0;border-radius:24px;font-size:11px;font-weight:600;color:var(--muted)}
+.tabbar span{display:block;font-size:20px}.tabbar [aria-current=page]{color:var(--accent);background:var(--line)}
+.over{position:fixed;inset:0;z-index:8;overflow:auto;background:var(--bg);display:flex;padding:calc(env(safe-area-inset-top,0px) + 24px) 16px 24px}
+.over form{margin:auto;width:100%;max-width:400px;text-align:center}.over label{text-align:left}
+.swatches{display:flex;gap:10px}.swatches button{width:44px;height:44px;border-radius:50%}.swatches [aria-pressed=true]{outline:3px solid var(--ink)}
+#status:empty{display:none}
+:root[data-skin=green]{--accent:#0f8f67;--on:#fff;--hero:linear-gradient(150deg,#0b4d3a,#0f8f67)}
+:root[data-skin=blue]{--accent:#1d6fe0;--on:#fff;--hero:linear-gradient(150deg,#12356e,#1d6fe0)}
+:root[data-skin=red]{--accent:#cc2f3c;--on:#fff;--hero:linear-gradient(150deg,#6b0f19,#cc2f3c)}
+:root[data-skin=graphite]{--accent:#56607a;--on:#fff;--hero:linear-gradient(150deg,#1f2433,#56607a)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:10px}
+.week button{padding:8px 0;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.week b{display:block;font-size:16px;color:var(--ink)}.week .did{background:var(--ok)}.week .did,.week .did b{color:var(--surface)}
+.week .plan{border-color:var(--accent)}.week .today{outline:2px solid var(--ink)}
+.meter{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--accent);border-radius:9px}
+.line{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:4px 0;border-top:1px solid var(--line)}.line span{min-width:0;overflow-wrap:anywhere}.line b{white-space:nowrap}
+.stats{margin-top:2px}
+.tpl{display:grid;grid-template-columns:repeat(3,1fr) 36px;gap:6px;align-items:end}.tpl .name{grid-column:1/-1;display:flex;justify-content:space-between;font-weight:600;gap:8px}
+.tpl input{text-align:center;padding:9px 2px!important}.tpl button{height:42px;color:var(--bad)}
+.note{white-space:pre-line;font-weight:400;padding-top:4px;line-height:1.6}details.name{display:block}summary{cursor:pointer;padding:6px 0}
+select{display:block;width:100%;margin-top:4px;padding:11px;border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--ink);font:inherit}
+.bar{display:none}
+:root[data-timer=bar] .ring{width:100%}:root[data-timer=bar] .ring svg{display:none}:root[data-timer=bar] .ring div{position:static;padding:8px 0}
+:root[data-timer=bar] .bar{display:block;height:14px;border-radius:9px;background:#ffffff2b;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;background:#8ff0c9}.rest~.bar i{background:#ffd166}
+:root[data-timer=digits] .ring{width:100%}:root[data-timer=digits] .ring svg{display:none}:root[data-timer=digits] .ring div{position:static;padding:10px 0}:root[data-timer=digits] .ring b{font-size:clamp(70px,25vw,110px)}
+.swatches{flex-wrap:wrap}
+:root[data-skin=orange]{--accent:#bd5d0b;--on:#fff;--hero:linear-gradient(150deg,#6b3107,#d9771f)}
+:root[data-skin=rose]{--accent:#c93c70;--on:#fff;--hero:linear-gradient(150deg,#6e1f45,#dc5585)}
+:root[data-skin=teal]{--accent:#0d8a93;--on:#fff;--hero:linear-gradient(150deg,#06454f,#13a5a8)}
+:root[data-skin=plum]{--accent:#9b3fc4;--on:#fff;--hero:linear-gradient(150deg,#4a1766,#b65ad8)}
+:root[data-skin=lime]{--accent:#c6f432;--on:#141a05;--hero:linear-gradient(150deg,#0b0d08,#26330a)}
+:root[data-skin=lime][data-theme=light]{--accent:#557500;--on:#fff}
+:root[data-bg=spots] body{background:radial-gradient(40% 30% at 10% 10%,color-mix(in srgb,var(--accent) 30%,transparent),transparent),radial-gradient(45% 35% at 95% 60%,color-mix(in srgb,var(--ok) 25%,transparent),transparent),var(--bg);background-attachment:fixed}
+:root[data-bg=gradient] body{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 28%,var(--bg)),var(--bg) 60%);background-attachment:fixed}
+:root[data-bg=grid] body{background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/28px 28px,var(--bg)}
+:root[data-radius=soft] :is(.card,.hero,.btn,.tabbar,.tabbar button,.week button){border-radius:10px}
+:root[data-radius=square] :is(.card,.hero,.btn,.tabbar,.tabbar button,.week button,.mini,input,.day){border-radius:2px}
+:root[data-font=round] :is(body,h2,h3,b){font-family:ui-rounded,'SF Pro Rounded',system-ui,sans-serif}
+:root[data-font=serif] :is(body,h2,h3,b){font-family:Georgia,serif}
+:root[data-font=mono] :is(body,h2,h3,b){font-family:ui-monospace,Menlo,monospace}
+:root[data-skin=violet]{--accent:#8b83ff;--on:#0f1020}
+.hero{background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 65%),linear-gradient(170deg,#17171a,#050506);border:1px solid color-mix(in srgb,var(--accent) 35%,#222);box-shadow:inset 0 1px 0 #ffffff14,0 20px 50px #0007}
+.hero button{border:1px solid #ffffff1c;background:#ffffff0f}.hero button.main{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 70%,#fff),var(--accent));color:var(--on);border:0}
+.ring circle{stroke:#ffffff14;stroke-width:7}.ring .fg{stroke:var(--accent);filter:drop-shadow(0 0 6px var(--accent))}.ring.rest .fg{stroke:#e9e9ee}.bar i{background:var(--accent)}.ring b{font-weight:500;letter-spacing:-.02em}
+.card{border-radius:22px;background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 94%,var(--ink)),var(--surface));box-shadow:inset 0 1px 0 #ffffff0d}
+h2,h3{letter-spacing:-.01em}
+.btn.primary{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 75%,#fff),var(--accent))}
+.tabbar{background:color-mix(in srgb,var(--surface) 75%,transparent);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%)}
+.tabbar svg{display:block;margin:0 auto 3px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hello{width:100%}.hello .avatar{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--accent)}
+.hello small{display:block;font-weight:400;color:var(--muted)}
+button.avatar{padding:0}
+:root[data-av=square] .avatar{border-radius:28%}:root[data-av=plain] .avatar{box-shadow:none}
+.emojis{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.emojis button{font-size:24px;aspect-ratio:1;border-radius:14px;border:1px solid var(--line)}
+:root[data-cards=glass] .card{background:color-mix(in srgb,var(--surface) 55%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+:root[data-cards=line] .card{background:transparent;box-shadow:none}
+:root[data-nav=dock] .tabbar{left:0;right:0;bottom:0;max-width:none;border-radius:0;border-width:1px 0 0;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 6px)}
+:root[data-nav=icons] .tabbar button{font-size:0;padding:12px 0}:root[data-nav=icons] .tabbar svg{margin:0 auto}
+:root[data-size=big] .page{zoom:1.12}:root[data-size=small] .page{zoom:.92}
+#wall{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#wall i{position:absolute;inset:-30px;background:center/cover;filter:blur(var(--blur,0px))}
+#wall b{position:absolute;inset:0;background:var(--bg);opacity:var(--dim,.55)}
+:root[data-bg=photo] body{background:transparent}:root[data-bg=photo]{background:var(--bg)}:root:not([data-bg=photo]) #wall{display:none}
+input[type=range]{width:100%;accent-color:var(--accent)}input[type=color]{display:block;width:100%;height:46px;margin-top:4px;border:1px solid var(--line);border-radius:13px;background:var(--bg);padding:4px}
+.order{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line);padding-top:6px}.order span{flex:1}
+a.btn{text-align:center;text-decoration:none;color:inherit;font-size:15px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<div id="wall" aria-hidden="true"><i></i><b></b></div>
+<main class="app">
+<section class="page" data-page="home">
+  <div class="hello"><button class="avatar" id="miniAvatar" aria-label="Сменить аватарку"></button><span><span id="hello">Мой зал</span><small id="mottoText"></small></span></div>
+  <div class="week" id="week"></div>
+  <div class="hero">
+    <div class="total">Общее время тренировки<b id="total">0:00</b></div>
+    <div class="ring" id="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="90"/><circle class="fg" id="arc" cx="100" cy="100" r="90" pathLength="1" stroke-dasharray="1"/></svg>
+      <div><span id="phase">Готовы?</span><b id="left">1:00</b><span id="setNo" class="total"></span></div><span class="bar" aria-hidden="true"><i id="barFill"></i></span></div>
+    <div class="row"><button class="main" id="go">▶ Старт</button><button id="next" hidden>Подход сделан</button></div>
+    <div class="row" id="more" hidden><button id="pause">Пауза</button><button id="plus">+30 с</button><button id="finish">Завершить</button></div>
+  </div>
+  <div id="workout"></div>
+  <div id="extras"></div>
+</section>
+
+<section class="page" data-page="cal" hidden>
+  <div class="head"><button class="mini" id="prev" aria-label="Предыдущий месяц">‹</button><h2 id="month"></h2><button class="mini" id="nextM" aria-label="Следующий месяц">›</button></div>
+  <div class="card"><div class="grid7" id="grid"></div><p class="muted">Зелёный: тренировка сделана. Цветной фон: по программе.</p></div>
+  <div class="card stack" id="dayBox"></div>
+  <div class="card stack"><h3>Мои программы по дням</h3><div class="chips" id="dayPick"></div><div class="stack" id="tplBox"></div></div>
+</section>
+
+<section class="page" data-page="charts" hidden>
+  <h2>Прогресс</h2>
+  <div class="stats" id="stats"></div>
+  <div id="charts"></div>
+</section>
+
+<section class="page" data-page="profile" hidden>
+  <form class="card stack" id="profForm"><div class="avatar big" id="bigAvatar"></div><button type="button" class="btn" id="photo">Фото из галереи</button><div class="emojis" id="emojis"></div><button type="button" class="btn" id="noAvatar">Убрать аватарку</button><label>Имя<input id="profName" maxlength="40"></label><button class="btn primary">Сохранить</button></form>
+  <div class="card stack"><h3>Оформление</h3><div class="chips" id="themes"></div><div class="chips" id="modes"><button data-m="">Чёрная</button><button data-m="light">Светлая</button><button data-m="auto">Авто</button></div><div class="swatches" id="skins"></div>
+    <label>Свой цвет<input type="color" id="accent" value="#d9b56c"></label>
+    <button class="btn" id="wallPick">Поставить свой фон</button>
+    <div class="stack" id="wallTools"><label>Затемнение фона<input type="range" id="dim" min="0" max="90"></label><label>Размытие фона<input type="range" id="blur" min="0" max="20"></label><button class="btn danger" id="wallDel">Убрать свой фон</button></div>
+    <label>Карточки<select data-look="cards"><option value="">Матовые</option><option value="glass">Стекло</option><option value="line">Только контур</option></select></label>
+    <label>Нижнее меню<select data-look="nav"><option value="">Плавающее</option><option value="dock">Прижатое</option><option value="icons">Только значки</option></select></label>
+    <label>Размер<select data-look="size"><option value="">Обычный</option><option value="big">Крупный</option><option value="small">Компактный</option></select></label>
+    <label>Аватарка<select data-look="av"><option value="">Круг с ободком</option><option value="square">Скруглённый квадрат</option><option value="plain">Без ободка</option></select></label>
+    <label>Ваш девиз<input id="motto" maxlength="60" placeholder="Сегодня сильнее, чем вчера"></label>
+    <label>Фон<select data-look="bg"><option value="">Однотонный</option><option value="spots">Цветные пятна</option><option value="gradient">Градиент</option><option value="grid">Клетка</option><option value="photo">Своё фото</option></select></label>
+    <label>Вид таймера<select data-look="timer"><option value="">Кольцо</option><option value="bar">Полоса</option><option value="digits">Крупные цифры</option></select></label>
+    <label>Углы<select data-look="radius"><option value="">Круглые</option><option value="soft">Мягкие</option><option value="square">Острые</option></select></label>
+    <label>Шрифт<select data-look="font"><option value="">Фирменный</option><option value="round">Округлый</option><option value="serif">С засечками</option><option value="mono">Моноширинный</option></select></label></div>
+  <div class="card stack"><h3>Таймер и цели</h3>
+    <label>Подход, секунд<input id="setWork" inputmode="numeric"></label><label>Отдых, секунд<input id="setRest" inputmode="numeric"></label>
+    <label>Тренировок в неделю<input id="setGoal" inputmode="numeric"></label>
+    <label class="switch">Звук таймера<input type="checkbox" id="setSound"></label></div>
+  <div class="card stack"><h3>Блоки на главной</h3><div id="blocks" class="chips"></div><h3>Порядок блоков</h3><div class="stack" id="order"></div></div>
+  <div class="card stack" id="security" hidden><h3>Безопасность</h3>
+    <form class="stack" id="passForm"><label>Текущий пароль<input type="password" id="oldPass"></label><label>Новый пароль<input type="password" id="newPass"></label><button class="btn">Сменить пароль</button></form>
+    <p class="muted" id="secMsg" role="status"></p><button class="btn" id="faceToggle"></button><button class="btn danger" id="logout">Выйти</button></div>
+  <div class="card stack"><h3>Apple Фитнес</h3>
+    <span class="muted">Веб-приложение не может писать в Фитнес напрямую. Тренировку передаёт команда из приложения «Команды». Настройка один раз:</span>
+    <ol class="muted"><li>Откройте «Команды» и создайте новую с названием «Мой зал».</li><li>Добавьте действие «Записать тренировку» (Log Workout).</li><li>Тип: силовая тренировка. В поле длительности выберите «Входные данные команды», единицы: минуты.</li></ol>
+    <span class="muted">После тренировки нажмите «Отправить в Apple Фитнес» на главной или в календаре.</span></div>
+  <div class="card stack"><h3>Резервная копия</h3><button class="btn" id="backup">Скопировать мои данные</button><label>Вставьте копию для восстановления<textarea id="restoreText" rows="3"></textarea></label><button class="btn" id="restore">Восстановить</button><p class="muted" id="backMsg" role="status"></p></div>
+</section>
+<p id="status" class="muted" role="status">Загружаю…</p>
+</main>
+
+<nav class="tabbar" id="tabbar"><button data-p="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg>Тренировка</button><button data-p="cal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Календарь</button><button data-p="charts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 3 7-8M15 7h5v5"/></svg>Графики</button><button data-p="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg>Профиль</button></nav>
+
+<div class="over" id="welcome" hidden><form class="stack" id="regForm" novalidate>
+  <h2>Добро пожаловать</h2><span class="muted">Создайте профиль. Фото можно добавить сейчас или позже.</span>
+  <div class="avatar big" id="regAvatar"></div><button type="button" class="btn" id="regPhoto">Выбрать фото</button>
+  <label>Ваше имя<input id="regName" maxlength="40"></label>
+  <label class="reg">Пароль (от 6 символов)<input type="password" id="regPass" autocomplete="new-password"></label>
+  <label class="reg">Повторите пароль<input type="password" id="regPass2" autocomplete="new-password"></label>
+  <label class="switch reg">Запомнить меня<input type="checkbox" id="regRemember" checked></label>
+  <p class="bad" id="regMsg" role="alert"></p><button class="btn primary">Создать профиль</button></form></div>
+
+<div class="over" id="lock" hidden><form class="stack" id="lockForm" novalidate>
+  <div class="avatar big" id="lockAvatar"></div><h2 id="lockHead">С возвращением</h2>
+  <label>Пароль<input type="password" id="lockPass" autocomplete="current-password"></label>
+  <label class="switch">Запомнить меня<input type="checkbox" id="remember"></label>
+  <p class="bad" id="lockMsg" role="alert"></p><button class="btn primary">Войти</button>
+  <button type="button" class="btn" id="faceGo">Войти по Face ID</button>
+  <button type="button" class="btn danger" id="wipe">Забыли пароль? Стереть данные</button></form></div>
+<input type="file" id="file" accept="image/*" hidden>
+<input type="file" id="wallFile" accept="image/*" hidden>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const btn=(c,x,f)=>{const b=el('button',c,x);b.type='button';b.onclick=f;return b};
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>iso(new Date());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d||1)};
+const nice=s=>parse(s).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+const wd=s=>(parse(s).getDay()+6)%7;
+const WD=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const clock=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600);return (h?h+':'+pad(Math.floor(s/60)%60):Math.floor(s/60))+':'+pad(s%60)};
+const uid_=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const num=v=>{const n=Number(String(v).replace(',','.'));return Number.isFinite(n)&&n>0?Math.min(n,1000):0};
+const work=()=>settings.work||60,rest=()=>settings.rest||180;
+const mmss=s=>clock(s);
+const LS='gym-items',AUTH='gym-auth',TIMER='gym-timer';
+const store={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+
+let wall='';
+const goodWall=d=>typeof d==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(d);
+let workouts=new Map(),settings={},profile=null,col=null,ready=false,page='home';
+let month=today().slice(0,7),picked=today(),exPick='',draft='';
+let T=store.get(TIMER); // {wid,start,phase,end,len,left,paused,pausedAt,off,n}
+
+// ---------- хранение ----------
+const snapshot=()=>[...workouts.values(),{id:'settings',...settings},...(wall?[{id:'wall',data:wall}]:[]),...(profile?[{id:'profile',...profile}]:[])];
+const cache=()=>{if(!store.set(LS,snapshot()))$('status').textContent='Браузер не даёт сохранить записи.'};
+const queue=new Map();
+const write=(id,op)=>queue.set(id,(queue.get(id)||Promise.resolve()).then(op).catch(()=>{$('status').textContent='Не удалось сохранить. Проверьте интернет.'}));
+const put=(id,data)=>{if(col)write(id,()=>col.doc(id).set(data));else cache()};
+function save(w){workouts.set(w.id,w);const{id,...d}=w;put(id,d)}
+function drop(id){workouts.delete(id);if(col)write(id,()=>col.doc(id).delete());else cache()}
+const saveSettings=()=>put('settings',settings);
+const saveProfile=p=>{profile=p;put('profile',p);render()};
+
+// ---------- тренировка ----------
+const current=()=>[...workouts.values()].find(w=>!w.done);
+const done=()=>[...workouts.values()].filter(w=>w.done).sort((a,b)=>a.date.localeCompare(b.date)||a.start-b.start);
+const tplFor=n=>settings.tpl?.[n]||(settings.plan?.[n]?{name:settings.plan[n],ex:[]}:null);
+const planFor=d=>{const t=tplFor(wd(d));return t?t.name||(t.ex.length?'Тренировка':''):''};
+function lastEx(name){const n=name.trim().toLowerCase();for(const w of done().reverse()){const e=w.ex.find(e=>e.name.toLowerCase()===n);if(e)return e}}
+const fresh=sets=>sets.map(s=>({w:s.w,r:s.r,done:false}));
+function fromTpl(t){
+  return t.ex.map(x=>{const l=lastEx(x.name);return{name:x.name,sets:Array.from({length:x.n},(_,i)=>({w:l?.sets.length?l.sets[Math.min(i,l.sets.length-1)].w:x.w,r:x.r,done:false}))}});
+}
+function create(name,day){
+  let w=current();if(w)return w;
+  const prev=done().reverse().find(x=>x.name===name),t=day==null?null:tplFor(day);
+  w={id:'w-'+uid_(),date:today(),start:Date.now(),name,dur:0,done:false,ex:t?.ex.length?fromTpl(t):prev?prev.ex.map(e=>({name:e.name,sets:fresh(e.sets)})):[]};
+  save(w);return w;
+}
+function workoutView(){
+  const box=$('workout');box.textContent='';if(!ready)return;
+  const w=current();
+  if(!w){
+    const plan=planFor(today()),day=wd(today()),t=tplFor(day),c=el('div','card stack');
+    if(plan&&t?.ex.length){
+      c.append(el('h3','','Сегодня: '+plan));
+      for(const x of t.ex)c.append(line(x.name,x.n+' × '+x.r));
+      c.append(btn('btn primary','Начать программу дня',()=>{create(plan,day);render()}));box.append(c);
+    }
+    const o=el('div','card stack');o.append(el('h3','',plan&&t?.ex.length?'Или своя тренировка':'Новая тренировка'));
+    const name=el('input');name.value=t?.ex.length?'':plan;name.placeholder='Название, например Ноги';name.maxLength=40;name.setAttribute('aria-label','Название тренировки');
+    o.append(name,btn('btn','+ Добавить тренировку',()=>{create(name.value.trim()||'Тренировка');render()}));
+    box.append(o);
+    const names=[...new Set(done().reverse().map(x=>x.name))].slice(0,6);
+    if(names.length){const r=el('div','card stack'),ch=el('div','chips');for(const n of names)ch.append(btn('',n,()=>{create(n);render()}));r.append(el('h3','','Повторить прошлую'),ch);box.append(r)}
+    return;
+  }
+  const h=el('div','card head');h.append(el('h2','',w.name),el('span','muted',nice(w.date)));box.append(h);
+  w.ex.forEach((e,i)=>{
+    const c=el('div','card'),head=el('div','head');
+    head.append(el('h3','',e.name),btn('mini','✕',ev=>{const b=ev.currentTarget;if(b.dataset.sure){w.ex.splice(i,1);save(w);render()}else{b.dataset.sure=1;b.textContent='Удалить?'}}));
+    c.append(head);
+    const note=noteFor(e.name);if(note){const d=el('details','muted');d.append(el('summary','','Прошлые веса'),el('div','note',note));c.append(d)}
+    const all=el('div','row');
+    const shift=d=>{for(const s of e.sets)if(!s.done)s.w=Math.max(0,Math.round((s.w+d)*100)/100);save(w);render()};
+    all.append(btn('mini','− 2,5 кг',()=>shift(-2.5)),btn('mini','+ 2,5 кг',()=>shift(2.5)));
+    c.append(all);
+    const cols=el('div','set cols');cols.append(el('span','','№'),el('span','','Вес, кг'),el('span','','Повторы'),el('span'),el('span'));c.append(cols);
+    e.sets.forEach((s,j)=>{
+      const row=el('div','set'+(s.done?' done':''));
+      const field=(k,label)=>{const x=el('input');x.inputMode=k==='w'?'decimal':'numeric';x.value=String(s[k]).replace('.',',');x.setAttribute('aria-label',label);x.onfocus=()=>x.select();x.oninput=()=>{s[k]=num(x.value)};x.onchange=()=>{save(w)};return x};
+      const tick=btn('tick','✓',()=>{s.done=!s.done;save(w);render()});tick.setAttribute('aria-label','Подход выполнен');tick.setAttribute('aria-pressed',s.done);
+      const del=btn('muted','✕',()=>{e.sets.splice(j,1);save(w);render()});del.setAttribute('aria-label','Удалить подход');
+      row.append(el('span','',j+1),field('w','Вес'),field('r','Повторы'),tick,del);c.append(row);
+    });
+    const add=btn('btn','+ Подход',()=>{const l=e.sets[e.sets.length-1]||{w:20,r:10};e.sets.push({w:l.w,r:l.r,done:false});save(w);render()});
+    add.style.marginTop='10px';c.append(add);box.append(c);
+  });
+  const f=el('form','card stack'),n=el('input'),list=el('datalist');
+  list.id='exList';for(const x of exercises())list.append(new Option(x));
+  n.placeholder='Упражнение, например Жим лёжа';n.maxLength=50;n.setAttribute('list','exList');n.setAttribute('aria-label','Упражнение');
+  const nums=el('div','row'),mk=(label,v,mode)=>{const l=el('label','',label),x=el('input');x.value=v;x.inputMode=mode;l.append(x);nums.append(l);return x};
+  const sets=mk('Подходы',3,'numeric'),kg=mk('Вес, кг',20,'decimal'),reps=mk('Повторы',10,'numeric');
+  n.onchange=()=>{const e=lastEx(n.value);if(e?.sets.length){sets.value=e.sets.length;kg.value=e.sets[0].w;reps.value=e.sets[0].r}};
+  f.onsubmit=ev=>{ev.preventDefault();const name=n.value.trim();if(!name){n.focus();return}
+    w.ex.push({name,sets:Array.from({length:Math.max(1,Math.min(20,Math.round(num(sets.value))))},()=>({w:num(kg.value),r:Math.round(num(reps.value)),done:false}))});save(w);render()};
+  f.append(el('h3','','Добавить упражнение'),n,list,nums,el('button','btn primary','+ Упражнение'));box.append(f);
+  const end=el('div','card stack');
+  end.append(btn('btn primary','Завершить тренировку',finish),btn('btn danger','Отменить тренировку',ev=>{const b=ev.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Точно удалить? Нажмите ещё раз';return}drop(w.id);stopTimer();render()}));
+  box.append(end);
+}
+const noteFor=name=>{for(let n=0;n<7;n++){const x=tplFor(n)?.ex.find(x=>x.name===name);if(x?.note)return x.note}return ''};
+const exercises=()=>[...new Set([...done().flatMap(w=>w.ex.map(e=>e.name)),'Приседания','Жим лёжа','Становая тяга','Жим ногами','Тяга верхнего блока','Жим стоя','Подъём на бицепс'])];
+
+// ---------- таймер ----------
+let audio=null,wake=null;
+function beep(n){
+  if(navigator.vibrate)navigator.vibrate(200);
+  if(!audio||settings.mute)return;
+  for(let i=0;i<n;i++){const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.3;o.frequency.value=880;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.25)}
+}
+function arm(){
+  try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume()}catch(e){}
+  navigator.wakeLock?.request('screen').then(l=>wake=l).catch(()=>{});
+}
+const keep=()=>store.set(TIMER,T);
+function stopTimer(){T=null;keep();wake?.release().catch(()=>{});wake=null;tick()}
+function startTimer(){
+  arm();const w=create(planFor(today())||'Тренировка',wd(today())),now=Date.now();
+  T={wid:w.id,start:now,phase:'work',len:work(),end:now+work()*1000,off:0,n:1,paused:false};
+  w.start=now;w.date=today();save(w);keep();render();
+}
+function markSet(){
+  const w=current();if(!w)return;
+  for(const e of w.ex){const s=e.sets.find(s=>!s.done);if(s){s.done=true;save(w);return}}
+}
+function switchPhase(from){
+  const toRest=T.phase==='work';
+  T.phase=toRest?'rest':'work';T.len=toRest?rest():work();T.end=from+T.len*1000;if(!toRest)T.n++;
+}
+function advance(){
+  if(!T||T.paused)return;
+  const now=Date.now();if(now<T.end)return;
+  // догоняем время, если приложение было свёрнуто; отмечаем не больше одного подхода
+  let marked=false,i=0;
+  while(now>=T.end&&i++<200){if(T.phase==='work'&&!marked){markSet();marked=true}switchPhase(T.end)}
+  if(now>=T.end)T.end=now+T.len*1000;
+  keep();beep(T.phase==='rest'?2:3);if(marked)workoutView();
+}
+function tick(){
+  if(T&&ready&&current()?.id!==T.wid){T=null;keep()}
+  advance();
+  const on=!!T;$('go').hidden=on;$('next').hidden=!on;$('more').hidden=!on;
+  if(!on){$('total').textContent='0:00';$('left').textContent=clock(work());$('phase').textContent='Готовы?';$('setNo').textContent='Подход '+mmss(work())+' · отдых '+mmss(rest());$('barFill').style.width='100%';$('arc').style.strokeDashoffset=0;$('ring').classList.remove('rest');return}
+  const now=T.paused?T.pausedAt:Date.now(),left=(T.end-now)/1000;
+  $('total').textContent=clock((now-T.start-T.off)/1000);
+  $('left').textContent=clock(Math.ceil(left));
+  $('phase').textContent=T.paused?'Пауза':T.phase==='work'?'Подход':'Отдых';
+  $('setNo').textContent='Подход №'+T.n;
+  const part=Math.max(0,Math.min(1,left/T.len));
+  $('arc').style.strokeDashoffset=1-part;$('barFill').style.width=part*100+'%';
+  $('ring').classList.toggle('rest',T.phase==='rest');
+  $('next').textContent=T.phase==='work'?'✓ Подход сделан':'Пропустить отдых';
+  $('pause').textContent=T.paused?'Продолжить':'Пауза';
+  $('next').disabled=$('plus').disabled=T.paused;
+}
+$('go').onclick=startTimer;
+$('next').onclick=()=>{if(!T)return;arm();if(T.phase==='work'){markSet();workoutView()}switchPhase(Date.now());keep();tick()};
+$('pause').onclick=()=>{if(!T)return;arm();const now=Date.now();if(T.paused){const gap=now-T.pausedAt;T.end+=gap;T.off+=gap;T.paused=false}else{T.paused=true;T.pausedAt=now}keep();tick()};
+$('plus').onclick=()=>{T.end+=30000;T.len+=30;keep();tick()};
+function finish(){
+  const w=current();if(!w)return;
+  if(!w.ex.some(e=>e.sets.some(s=>s.done))){$('status').textContent='Отметьте галочкой хотя бы один выполненный подход.';return}
+  w.dur=T?Math.round(((T.paused?T.pausedAt:Date.now())-T.start-T.off)/1000):0;
+  w.ex=w.ex.map(e=>({name:e.name,sets:e.sets.filter(s=>s.done)})).filter(e=>e.sets.length);
+  w.done=true;save(w);stopTimer();$('status').textContent='Тренировка сохранена 💪';render();
+}
+$('finish').onclick=finish;
+setInterval(tick,250);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(T&&!T.paused)arm();tick()}});
+
+// ---------- календарь ----------
+function calendar(){
+  const first=parse(month+'-01'),days=new Date(first.getFullYear(),first.getMonth()+1,0).getDate(),g=$('grid');
+  $('month').textContent=first.toLocaleDateString('ru-RU',{month:'long',year:'numeric'}).replace(' г.','');
+  g.textContent='';for(const w of WD)g.append(el('small','',w));
+  for(let n=0;n<wd(month+'-01');n++)g.append(el('span'));
+  const all=done();
+  for(let d=1;d<=days;d++){
+    const date=month+'-'+pad(d),did=all.some(w=>w.date===date);
+    const b=btn('day'+(did?' did':planFor(date)&&date>=today()?' plan':'')+(date===today()?' today':''),d,()=>{picked=date;calendar()});
+    b.setAttribute('aria-pressed',date===picked);b.setAttribute('aria-label',nice(date)+(did?', тренировка сделана':planFor(date)?', по графику':''));g.append(b);
+  }
+  const box=$('dayBox'),list=all.filter(w=>w.date===picked);box.textContent='';
+  box.append(el('h3','',nice(picked)));
+  if(planFor(picked))box.append(el('span','muted','По графику: '+planFor(picked)));
+  for(const w of list){
+    const d=el('div');d.append(el('b','',w.name+(w.dur?' · '+clock(w.dur):'')));
+    for(const e of w.ex)d.append(el('div','muted',e.name+': '+e.sets.map(s=>s.w+'×'+s.r).join(', ')));
+    if(w.dur)d.append(fitness(w));
+    d.append(btn('bad','Удалить тренировку',ev=>{const b=ev.currentTarget;if(b.dataset.sure){drop(w.id);render()}else{b.dataset.sure=1;b.textContent='Точно удалить?'}}));box.append(d);
+  }
+  if(!list.length)box.append(el('span','muted','Выполненных тренировок нет.'));
+  if(!$('tplBox').contains(document.activeElement))programs();
+}
+const PRESETS={
+  'Грудь и трицепс':[['Жим лёжа',4,40,8],['Жим гантелей на наклонной',3,16,10],['Разводка гантелей',3,10,12],['Разгибания на блоке',3,20,12]],
+  'Спина и бицепс':[['Тяга верхнего блока',4,40,10],['Тяга штанги в наклоне',3,30,10],['Тяга горизонтального блока',3,35,12],['Подъём на бицепс',3,20,12]],
+  'Ноги и ягодицы':[['Приседания',4,30,10],['Жим ногами',3,60,12],['Румынская тяга',3,30,10],['Ягодичный мост',3,40,12]],
+  'Плечи и пресс':[['Жим стоя',4,20,10],['Махи в стороны',3,6,15],['Тяга к подбородку',3,20,12],['Скручивания',3,0,20]],
+  'Всё тело':[['Приседания',3,30,10],['Жим лёжа',3,30,10],['Тяга верхнего блока',3,35,10],['Жим стоя',3,20,10]]};
+let tplDay=wd(today());
+function setTpl(t){
+  const tpl={...settings.tpl};for(let n=0;n<7;n++){const x=tplFor(n);if(x)tpl[n]=x}
+  if(t)tpl[tplDay]=t;else delete tpl[tplDay];
+  const{plan,...keep}=settings;settings={...keep,tpl};saveSettings();
+}
+function programs(){
+  const pick=$('dayPick'),box=$('tplBox'),t=tplFor(tplDay)||{name:'',ex:[]};pick.textContent='';box.textContent='';
+  WD.forEach((w,n)=>{const b=btn('',w+(tplFor(n)?' •':''),()=>{tplDay=n;programs()});b.setAttribute('aria-pressed',n===tplDay);pick.append(b)});
+  const copy=()=>({name:t.name,ex:t.ex.map(x=>({...x}))});
+  const redraw=x=>{setTpl(x);calendar();programs()};
+  const name=el('input');name.value=t.name;name.maxLength=40;name.placeholder='Выходной';
+  name.onchange=()=>{t.name=name.value.trim();setTpl(t.name||t.ex.length?copy():null)};
+  const nl=el('label','','Название тренировки');nl.append(name);box.append(nl);
+  t.ex.forEach((x,i)=>{
+    const row=el('div','tpl'),head=el('div','name');head.append(el('span','',x.name));row.append(head);
+    for(const[k,label]of [['n','Подходы'],['w','Вес, кг'],['r','Повторы']]){const l=el('label','',label),f=el('input');f.inputMode='decimal';f.value=x[k];
+      f.onchange=()=>{x[k]=k==='n'?Math.max(1,Math.min(20,Math.round(num(f.value)))):k==='r'?Math.round(num(f.value)):num(f.value);setTpl(copy())};l.append(f);row.append(l)}
+    const del=btn('','✕',()=>{const c=copy();c.ex.splice(i,1);redraw(c)});del.setAttribute('aria-label','Убрать '+x.name);row.append(del);
+    if(x.note){const d=el('details','muted name');d.append(el('summary','','Прошлые веса'),el('div','note',x.note));row.append(d)}
+    box.append(row);
+  });
+  const add=el('input'),list=el('datalist');list.id='tplList';for(const e of exercises())list.append(new Option(e));
+  add.setAttribute('list','tplList');add.placeholder='Название упражнения';add.maxLength=50;add.setAttribute('aria-label','Новое упражнение в программе');
+  box.append(add,list,btn('btn','+ Упражнение в программу',()=>{const v=add.value.trim();if(!v){add.focus();return}const c=copy();c.ex.push({name:v,n:3,w:20,r:10});redraw(c)}));
+  box.append(el('span','muted','Готовые программы (заменят день). Веса стартовые, подберите под себя.'));
+  const ch=el('div','chips');for(const[n,ex]of Object.entries(PRESETS))ch.append(btn('',n,()=>redraw({name:n,ex:ex.map(([name,n,w,r])=>({name,n,w,r}))})));box.append(ch);
+  if(tplFor(tplDay)){const sel=el('select');sel.add(new Option('Выберите день',''));WD.forEach((w,n)=>{if(n!==tplDay)sel.add(new Option(w+(tplFor(n)?' (поменять местами)':''),n))});
+    sel.onchange=()=>{if(sel.value==='')return;const to=Number(sel.value),other=tplFor(to),mine=copy();setTpl(other);tplDay=to;setTpl(mine);sel.blur();calendar();programs()};
+    const l=el('label','','Перенести на другой день');l.append(sel);box.append(l)}
+  if(tplFor(tplDay))box.append(btn('btn danger','Сделать выходным',ev=>{const b=ev.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Точно очистить день?';return}redraw(null)}));
+}
+
+// ---------- главный экран ----------
+const line=(a,b)=>{const d=el('div','line');d.append(el('span','',a),el('b','',b));return d};
+const addDays=(d,n)=>{const x=parse(d);x.setDate(x.getDate()+n);return iso(x)};
+const tonnage=w=>w.ex.reduce((a,e)=>a+e.sets.reduce((b,s)=>b+s.w*s.r,0),0);
+const BLOCKS={week:'Неделя',goal:'Цель недели',records:'Рекорды',last:'Прошлая тренировка',body:'Вес тела',plates:'Блины на штангу',tip:'Совет дня'};
+const shown=k=>!settings.hide?.includes(k);
+const ordered=()=>{const keys=Object.keys(BLOCKS).filter(k=>k!=='week'),o=(settings.order||[]).filter(k=>keys.includes(k));return[...o,...keys.filter(k=>!o.includes(k))]};
+function fitness(w){
+  const a=el('a','btn',' В Apple Фитнес');a.textContent='Отправить в Apple Фитнес';
+  a.href='shortcuts://run-shortcut?name='+encodeURIComponent('Мой зал')+'&input=text&text='+Math.max(1,Math.round(w.dur/60));a.target='_blank';a.rel='noopener';return a;
+}
+const TIPS=['Начинайте с разминки: 5–10 минут кардио и лёгкий подход.','Техника важнее веса. Добавляйте понемногу.','Записывайте каждый подход, тогда прогресс виден.','Пейте воду между подходами.','Сон помогает восстанавливаться не меньше, чем сама тренировка.','Если все повторы даются легко, попробуйте +2,5 кг.','Заканчивайте лёгкой заминкой.'];
+let barKg=60;
+function home(){
+  const all=done(),mon=addDays(today(),-wd(today())),week=$('week');week.textContent='';week.hidden=!shown('week');
+  WD.forEach((w,n)=>{const d=addDays(mon,n),did=all.some(x=>x.date===d);
+    const b=btn((did?'did ':planFor(d)?'plan ':'')+(d===today()?'today':''),w,()=>{picked=d;month=d.slice(0,7);tplDay=n;openPage('cal')});
+    b.append(el('b','',parse(d).getDate()));week.append(b)});
+  const box=$('extras');box.textContent='';if(!ready)return;
+  let key='';const card=(title,...nodes)=>{const c=el('div','card stack');c.dataset.k=key;c.append(el('h3','',title),...nodes);box.append(c);return c};
+  const goal=settings.goal||3,cnt=m=>all.filter(x=>x.date>=m&&x.date<=addDays(m,6)).length;
+  if(shown('goal')){key='goal';
+    let streak=0,m=cnt(mon)>=goal?mon:addDays(mon,-7);while(cnt(m)>=goal){streak++;m=addDays(m,-7)}
+    const meter=el('div','meter'),i=el('i');i.style.width=Math.min(100,cnt(mon)/goal*100)+'%';meter.append(i);
+    card('Цель недели: '+cnt(mon)+' из '+goal,meter,el('span','muted',streak?'🔥 Недель подряд с выполненной целью: '+streak:'Выполните цель, чтобы начать серию.'));
+  }
+  if(shown('records')){key='records';
+    const best={};for(const w of all)for(const e of w.ex)for(const x of e.sets)if(!best[e.name]||x.w>best[e.name])best[e.name]=x.w;
+    const top=Object.entries(best).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,4);
+    card('🏆 Личные рекорды',...(top.length?top.map(([n,v])=>line(n,fmt(v)+' кг')):[el('span','muted','Появятся после первой тренировки.')]));
+  }
+  const l=all[all.length-1];
+  key='last';if(shown('last')&&l)card('Прошлая тренировка',line(l.name,nice(l.date)),line('Тоннаж',fmt(tonnage(l))+' кг'),line('Время',l.dur?clock(l.dur):'—'),...(l.dur?[fitness(l)]:[]));
+  if(shown('body')){key='body';
+    const log=Object.entries(settings.body||{}).sort(),row=el('div','row'),f=el('input');f.inputMode='decimal';f.placeholder='кг';f.setAttribute('aria-label','Вес тела, кг');
+    row.append(f,btn('btn','Записать',()=>{const v=num(f.value);if(!v)return f.focus();settings={...settings,body:{...settings.body,[today()]:v}};f.blur();saveSettings();render()}));
+    const last=log[log.length-1],diff=log.length>1?last[1]-log[0][1]:0;
+    card('⚖️ Вес тела',...(last?[line(nice(last[0]),fmt(last[1])+' кг'+(diff?' ('+(diff>0?'+':'')+fmt(diff)+')':''))]:[]),row);
+  }
+  if(shown('plates')){key='plates';
+    const f=el('input');f.inputMode='decimal';f.value=barKg;f.setAttribute('aria-label','Общий вес штанги, кг');const out=el('span','muted');
+    const calc=()=>{barKg=num(f.value);let side=(barKg-20)/2;const res=[];for(const p of [25,20,15,10,5,2.5,1.25])while(side>=p){res.push(fmt(p));side-=p}
+      out.textContent=barKg<20?'Гриф весит 20 кг.':(res.length?'На каждую сторону: '+res.join(' + ')+' кг':'Только гриф 20 кг')+(side>0.01?' (не хватает '+fmt(side*2)+' кг до цели)':'')};
+    f.oninput=calc;calc();card('🧮 Блины на штангу',f,out);
+  }
+  key='tip';if(shown('tip'))card('💡 Совет дня',el('span','muted',TIPS[wd(today())]));
+  const o=ordered();box.append(...[...box.children].sort((a,b)=>o.indexOf(a.dataset.k)-o.indexOf(b.dataset.k)));
+}
+const shiftMonth=n=>{const d=parse(month+'-01');d.setMonth(d.getMonth()+n);month=iso(d).slice(0,7);calendar()};
+$('prev').onclick=()=>shiftMonth(-1);$('nextM').onclick=()=>shiftMonth(1);
+
+// ---------- графики ----------
+const NS='http://www.w3.org/2000/svg';
+const svg=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
+const fmt=v=>v.toLocaleString('ru-RU',{maximumFractionDigits:1});
+function chart(title,points,unit){
+  const c=el('div','card');c.append(el('h3','',title));
+  if(!points.length){c.append(el('p','muted','Пока нет данных.'));return c}
+  const p=points.slice(-8),max=Math.max(1,...p.map(x=>x.v)),min=Math.min(...p.map(x=>x.v)),low=max===min?0:Math.max(0,min-(max-min)*.3);
+  const x=i=>p.length===1?160:22+i*276/(p.length-1),y=v=>120-(v-low)/(max-low||1)*94;
+  const g=svg('svg',{viewBox:'0 0 320 150',class:'chart',role:'img','aria-label':title});
+  g.append(svg('path',{d:p.map((q,i)=>(i?'L':'M')+x(i)+' '+y(q.v)).join(''),fill:'none',stroke:'var(--accent)','stroke-width':3,'stroke-linejoin':'round',pathLength:1,class:'draw'}));
+  p.forEach((q,i)=>g.append(svg('circle',{cx:x(i),cy:y(q.v),r:4,fill:'var(--accent)'}),svg('text',{x:x(i),y:y(q.v)-9,'text-anchor':'middle'},fmt(q.v)),svg('text',{x:x(i),y:144,'text-anchor':'middle'},q.d.slice(8)+'.'+q.d.slice(5,7))));
+  const diff=p[p.length-1].v-p[0].v;
+  c.append(g,el('div','muted',p.length>1?'Изменение: '+(diff>0?'+':'')+fmt(diff)+' '+unit:'График появится со второй тренировки.'));
+  return c;
+}
+function charts(){
+  const all=done(),s=$('stats'),box=$('charts');s.textContent='';box.textContent='';
+  const m=all.filter(w=>w.date.startsWith(today().slice(0,7)));
+  for(const[a,v]of [['всего тренировок',all.length],['за этот месяц',m.length],['часов в зале',fmt(all.reduce((x,w)=>x+w.dur,0)/3600)]]){const c=el('div','card');c.append(el('b','',v),el('small','',a));s.append(c)}
+  const names=[...new Set(all.flatMap(w=>w.ex.map(e=>e.name)))];
+  if(!names.includes(exPick))exPick=names[0]||'';
+  if(names.length){const ch=el('div','card chips');for(const n of names){const b=btn('',n,()=>{exPick=n;charts()});b.setAttribute('aria-pressed',n===exPick);ch.append(b)}box.append(ch)}
+  const best=all.flatMap(w=>{const sets=w.ex.filter(e=>e.name===exPick).flatMap(e=>e.sets);return sets.length?[{d:w.date,v:Math.max(...sets.map(s=>s.w))}]:[]});
+  box.append(chart(exPick?'Макс. вес: '+exPick:'Макс. вес в упражнении',best,'кг'),
+    chart('Тоннаж за тренировку, кг',all.map(w=>({d:w.date,v:w.ex.reduce((a,e)=>a+e.sets.reduce((b,s)=>b+s.w*s.r,0),0)})),'кг'),
+    chart('Длительность, мин',all.filter(w=>w.dur).map(w=>({d:w.date,v:Math.round(w.dur/60)})),'мин'),
+    chart('Вес тела, кг',Object.entries(settings.body||{}).sort().map(([d,v])=>({d,v})),'кг'));
+}
+
+// ---------- профиль и оформление ----------
+function paint(node,photo,name){
+  node.textContent='';
+  if(typeof photo==='string'&&photo.startsWith('data:image/')){const i=el('img');i.src=photo;i.alt='';node.append(i)}
+  else node.textContent=(node.id!=='regAvatar'&&profile?.emoji)||(name||'').trim().charAt(0).toUpperCase()||'☺';
+}
+const SKINS=[['','#d9b56c','Шампань'],['violet','#8b83ff','Фиолетовый'],['green','#0f8f67','Зелёный'],['blue','#1d6fe0','Синий'],['red','#cc2f3c','Красный'],['graphite','#56607a','Графит'],['orange','#bd5d0b','Оранжевый'],['rose','#c93c70','Розовый'],['teal','#0d8a93','Бирюзовый'],['plum','#9b3fc4','Сливовый'],['lime','#8fb81a','Лайм']];
+const LOOK={mode:'',skin:'',bg:'',timer:'',radius:'',font:'',cards:'',nav:'',accent:''};
+const THEMES={'Чёрное золото':{},'Обсидиан':{skin:'graphite',cards:'line',timer:'digits'},'Неон':{skin:'lime',bg:'grid',timer:'digits',radius:'soft'},'Рубин':{skin:'red',bg:'gradient'},'Аметист':{skin:'violet',bg:'spots',cards:'glass'},'Железо':{skin:'graphite',radius:'square',font:'mono',timer:'bar'},'Слоновая кость':{mode:'light'},'Нежная':{mode:'light',skin:'rose',bg:'spots',font:'round'}};
+for(const[n,t]of Object.entries(THEMES))$('themes').append(btn('',n,()=>{settings={...settings,...LOOK,...t};saveSettings();render()}));
+for(const x of document.querySelectorAll('[data-look]'))x.onchange=()=>{settings={...settings,[x.dataset.look]:x.value};x.blur();saveSettings();render()};
+for(const[id,key,min,max,def]of [['setWork','work',10,600,60],['setRest','rest',10,900,180],['setGoal','goal',1,7,3]])$(id).onchange=()=>{const v=Math.round(num($(id).value));settings={...settings,[key]:v?Math.max(min,Math.min(max,v)):def};$(id).blur();saveSettings();render()};
+$('setSound').onchange=()=>{settings={...settings,mute:!$('setSound').checked};saveSettings()};
+const root=document.documentElement,darkMq=matchMedia('(prefers-color-scheme: dark)');
+for(const[id,c,label]of SKINS){const b=btn('','',()=>{settings={...settings,skin:id,accent:''};saveSettings();render()});b.style.background=c;b.setAttribute('aria-label',label);$('skins').append(b)}
+$('modes').onclick=e=>{if(e.target.dataset.m===undefined)return;settings={...settings,mode:e.target.dataset.m};saveSettings();render()};
+function profileView(){
+  root.dataset.theme=settings.mode==='light'||(settings.mode==='auto'&&!darkMq.matches)?'light':'dark';
+  const hx=/^#[0-9a-f]{6}$/i.test(settings.accent||'')?settings.accent:'';
+  if(hx){const c=parseInt(hx.slice(1),16),lum=.299*(c>>16)+.587*(c>>8&255)+.114*(c&255);root.style.setProperty('--accent',hx);root.style.setProperty('--on',lum>150?'#111':'#fff')}
+  else{root.style.removeProperty('--accent');root.style.removeProperty('--on')}
+  $('accent').value=hx||SKINS.find(x=>x[0]===(settings.skin||''))?.[1]||'#d9b56c';
+  const hasWall=goodWall(wall);$('wall').firstChild.style.backgroundImage=hasWall?'url("'+wall+'")':'';
+  root.style.setProperty('--dim',(settings.dim??55)/100);root.style.setProperty('--blur',(settings.blur||0)+'px');
+  $('wallTools').hidden=!hasWall;$('dim').value=settings.dim??55;$('blur').value=settings.blur||0;
+  if(document.activeElement!==$('motto'))$('motto').value=settings.motto||'';$('mottoText').textContent=settings.motto||'';
+  const od=$('order');od.textContent='';ordered().forEach((k,i,all)=>{const r=el('div','order');r.append(el('span','',BLOCKS[k]));
+    for(const[t,d]of [['↑',-1],['↓',1]]){const x=btn('mini',t,()=>{const o=[...all];[o[i],o[i+d]]=[o[i+d],o[i]];settings={...settings,order:o};saveSettings();render()});x.disabled=!all[i+d];x.setAttribute('aria-label',BLOCKS[k]+(d<0?' выше':' ниже'));r.append(x)}od.append(r)});
+  if(settings.skin)root.dataset.skin=settings.skin;else delete root.dataset.skin;
+  for(const k of ['bg','timer','radius','font','cards','nav','size','av']){if(settings[k])root.dataset[k]=settings[k];else delete root.dataset[k]}
+  for(const x of document.querySelectorAll('[data-look]'))x.value=settings[x.dataset.look]||'';
+  $('setWork').value=work();$('setRest').value=rest();$('setGoal').value=settings.goal||3;$('setSound').checked=!settings.mute;
+  const bl=$('blocks');bl.textContent='';for(const[k,n]of Object.entries(BLOCKS)){const b=btn('',n,()=>{const h=settings.hide||[];settings={...settings,hide:h.includes(k)?h.filter(x=>x!==k):[...h,k]};saveSettings();render()});b.setAttribute('aria-pressed',shown(k));bl.append(b)}
+  [...$('modes').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===(settings.mode||'')));
+  [...$('skins').children].forEach((b,n)=>b.setAttribute('aria-pressed',!hx&&SKINS[n][0]===(settings.skin||'')));
+  const n=profile?.name||'';
+  paint($('miniAvatar'),profile?.photo,n);paint($('bigAvatar'),profile?.photo,n);paint($('regAvatar'),draft,$('regName').value);
+  $('hello').textContent=n?'Привет, '+n:'Мой зал';
+  if(document.activeElement!==$('profName'))$('profName').value=n;
+  securityView();
+}
+let photoFor='profile';
+for(const e of ['💪','🔥','🏋️','⚡','🦁','🐺','🦍','🥊','👑','🚀','🖤','⭐'])$('emojis').append(btn('',e,()=>saveProfile({name:profile?.name||'',photo:'',emoji:e})));
+$('noAvatar').onclick=()=>saveProfile({name:profile?.name||'',photo:'',emoji:''});
+$('miniAvatar').onclick=()=>{photoFor='profile';$('file').click()};
+$('accent').onchange=()=>{settings={...settings,accent:$('accent').value};saveSettings();render()};
+$('motto').onchange=()=>{settings={...settings,motto:$('motto').value.trim()};$('motto').blur();saveSettings();render()};
+for(const k of ['dim','blur'])$(k).oninput=()=>{settings={...settings,[k]:Number($(k).value)};root.style.setProperty('--dim',(settings.dim??55)/100);root.style.setProperty('--blur',(settings.blur||0)+'px')};
+for(const k of ['dim','blur'])$(k).onchange=()=>{$(k).blur();saveSettings()};
+$('wallPick').onclick=()=>$('wallFile').click();
+$('wallDel').onclick=()=>{wall='';settings={...settings,bg:''};if(col)write('wall',()=>col.doc('wall').delete());saveSettings();if(!col)cache();render()};
+$('wallFile').onchange=()=>{
+  const f=$('wallFile').files[0];$('wallFile').value='';if(!f)return;
+  const url=URL.createObjectURL(f),img=new Image();
+  img.onload=()=>{
+    let w=780,q=.8,data;
+    do{const c=document.createElement('canvas');c.width=w;c.height=Math.round(w*2);const k=Math.max(c.width/img.width,c.height/img.height);
+      c.getContext('2d').drawImage(img,(c.width-img.width*k)/2,(c.height-img.height*k)/2,img.width*k,img.height*k);data=c.toDataURL('image/jpeg',q);w=Math.round(w*.85);q-=.05}while(data.length>180000&&w>250);
+    URL.revokeObjectURL(url);wall=data;settings={...settings,bg:'photo'};put('wall',{data});saveSettings();render();
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);$('status').textContent='Не удалось открыть это фото.'};
+  img.src=url;
+};
+$('photo').onclick=()=>{photoFor='profile';$('file').click()};
+$('regPhoto').onclick=()=>{photoFor='reg';$('file').click()};
+$('file').onchange=()=>{
+  const f=$('file').files[0];$('file').value='';if(!f)return;
+  const url=URL.createObjectURL(f),img=new Image();
+  img.onload=()=>{const c=document.createElement('canvas'),s=Math.min(img.width,img.height);c.width=c.height=192;c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,192,192);URL.revokeObjectURL(url);
+    const photo=c.toDataURL('image/jpeg',.82);if(photoFor==='reg'){draft=photo;profileView()}else saveProfile({name:profile?.name||'',photo,emoji:''})};
+  img.onerror=()=>{URL.revokeObjectURL(url);$('status').textContent='Не удалось открыть это фото.'};
+  img.src=url;
+};
+$('profForm').onsubmit=e=>{e.preventDefault();const n=$('profName').value.trim();if(!n)return;$('profName').blur();saveProfile({name:n,photo:profile?.photo||'',emoji:profile?.emoji||''});$('status').textContent='Профиль сохранён'};
+
+// ---------- пароль и Face ID (когда данные лежат на устройстве) ----------
+const canLock=()=>!col&&!!window.crypto?.subtle;
+const readAuth=()=>{const a=store.get(AUTH);return a?.salt&&a.hash?a:null};
+const patchAuth=p=>{const a=readAuth();if(a)store.set(AUTH,{...a,...p})};
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function derive(pass,salt){
+  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:Uint8Array.from(salt.match(/../g),h=>parseInt(h,16)),iterations:200000,hash:'SHA-256'},key,256));
+}
+async function setPassword(pass){const salt=hex(crypto.getRandomValues(new Uint8Array(16))),hash=await derive(pass,salt);if(!store.set(AUTH,{...readAuth(),salt,hash}))throw 0}
+const checkPass=async p=>{const a=readAuth();return !!a&&await derive(p,a.salt)===a.hash};
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const faceCan=async()=>{try{return canLock()&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()}catch(e){return false}};
+async function faceEnable(){
+  const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'Мой зал'},user:{id:rnd(16),name:profile?.name||'Мой зал',displayName:profile?.name||'Мой зал'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}});
+  patchAuth({face:b64(c.rawId)});
+}
+async function securityView(){
+  const a=readAuth();$('security').hidden=!(canLock()&&a);if($('security').hidden)return;
+  $('faceToggle').hidden=!a.face&&!await faceCan();$('faceToggle').textContent=a.face?'Отключить Face ID':'Включить Face ID';
+}
+$('faceToggle').onclick=async()=>{try{if(readAuth().face)patchAuth({face:''});else await faceEnable();securityView()}catch(e){$('secMsg').textContent='Не получилось включить Face ID.'}};
+$('passForm').onsubmit=async e=>{e.preventDefault();
+  if(!await checkPass($('oldPass').value))return $('secMsg').textContent='Текущий пароль неверный.';
+  if($('newPass').value.length<6)return $('secMsg').textContent='Пароль должен быть не короче 6 символов.';
+  await setPassword($('newPass').value);$('passForm').reset();$('secMsg').textContent='Пароль изменён.'};
+function showLock(){
+  $('lockForm').reset();$('lockMsg').textContent='';$('faceGo').hidden=!readAuth()?.face;
+  paint($('lockAvatar'),profile?.photo,profile?.name);$('lockHead').textContent='С возвращением'+(profile?.name?', '+profile.name:'');
+  $('lock').hidden=false;document.querySelector('.app').inert=$('tabbar').inert=true;
+}
+function unlock(){patchAuth({remember:$('remember').checked});$('lock').hidden=true;document.querySelector('.app').inert=$('tabbar').inert=false}
+let tries=0,until=0;
+$('lockForm').onsubmit=async e=>{e.preventDefault();
+  if(Date.now()<until)return $('lockMsg').textContent='Слишком много попыток. Подождите полминуты.';
+  if(await checkPass($('lockPass').value)){tries=0;unlock()}else{if(++tries>=5){tries=0;until=Date.now()+30000}$('lockMsg').textContent='Неверный пароль.'}};
+$('faceGo').onclick=async()=>{try{
+  const c=await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id:Uint8Array.from(atob(readAuth().face),x=>x.charCodeAt(0))}],userVerification:'required'}});
+  if(new Uint8Array(c.response.authenticatorData)[32]&4)return unlock()}catch(e){}
+  $('lockMsg').textContent='Face ID не сработал. Введите пароль.'};
+$('logout').onclick=()=>{patchAuth({remember:false});showLock()};
+let sure=false;
+$('wipe').onclick=()=>{if(!sure){sure=true;$('wipe').textContent='Точно стереть всё? Нажмите ещё раз';return}store.set(AUTH,null);store.set(LS,null);store.set(TIMER,null);location.reload()};
+$('regForm').onsubmit=async e=>{e.preventDefault();
+  const n=$('regName').value.trim(),say=t=>$('regMsg').textContent=t;
+  if(!n)return say('Введите имя.');
+  if(canLock()&&!readAuth()){const a=$('regPass').value;if(a.length<6)return say('Пароль должен быть не короче 6 символов.');if(a!==$('regPass2').value)return say('Пароли не совпадают.');
+    try{await setPassword(a);patchAuth({remember:$('regRemember').checked})}catch(x){return say('Не получилось сохранить пароль. Проверьте настройки Safari.')}}
+  $('welcome').hidden=true;saveProfile({name:n,photo:draft});
+};
+
+// ---------- копия ----------
+$('backup').onclick=async()=>{const t=JSON.stringify(snapshot());try{await navigator.clipboard.writeText(t);$('backMsg').textContent='Скопировано. Сохраните текст в Заметках.'}catch(e){$('restoreText').value=t;$('restoreText').select();$('backMsg').textContent='Выделите и скопируйте текст из поля.'}};
+const goodW=d=>/^w-[a-z0-9]+$/.test(d.id)&&typeof d.date==='string'&&typeof d.name==='string'&&Array.isArray(d.ex)&&d.ex.every(e=>typeof e.name==='string'&&Array.isArray(e.sets));
+$('restore').onclick=()=>{
+  let data;try{data=JSON.parse($('restoreText').value);if(!Array.isArray(data)||!data.every(d=>d&&(d.id==='settings'||d.id==='profile'||(d.id==='wall'&&goodWall(d.data))||goodW(d))))throw 0}catch(e){$('backMsg').textContent='Это не похоже на копию.';return}
+  for(const{id,...d}of data){if(id==='settings'){settings=d;saveSettings()}else if(id==='profile'){profile=d;put(id,d)}else if(id==='wall'){wall=d.data;put(id,d)}else save({id,...d})}
+  $('restoreText').value='';$('backMsg').textContent='Данные восстановлены.';render();
+};
+
+// ---------- запуск ----------
+function render(){
+  for(const d of document.querySelectorAll('.page'))d.hidden=d.dataset.page!==page;
+  profileView();workoutView();home();
+  if(page==='cal')calendar();if(page==='charts')charts();
+  tick();
+}
+function openPage(p){const b=$('tabbar').querySelector('[data-p='+p+']');page=p;$('status').textContent='';for(const x of $('tabbar').children)x===b?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current');scrollTo(0,0);render()}
+$('tabbar').onclick=e=>{const b=e.target.closest('button');if(b)openPage(b.dataset.p)};
+function regFields(){for(const n of document.querySelectorAll('.reg'))n.hidden=!canLock()||!!readAuth()}
+function local(){
+  for(const i of store.get(LS)||[]){const{id,...d}=i;if(id==='settings')settings=d;else if(id==='profile')profile=d;else if(id==='wall')wall=d.data;else workouts.set(id,i)}
+  ready=true;$('status').textContent='';render();regFields();
+  if(!profile)$('welcome').hidden=false;else if(readAuth()&&!readAuth().remember)showLock();
+}
+async function boot(){
+  render();
+  if(!window.claude?.use)return local();
+  try{
+    const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    const uid=db&&user&&await user.id();
+    if(!uid)return local();
+    col=db.collection('data/users/'+uid);regFields();
+    const slow=setTimeout(()=>{$('status').textContent='Загрузка идёт долго. Проверьте интернет.'},10000);
+    col.onSnapshot(s=>{
+      const cached=s.metadata.fromCache;if(cached&&!s.docs.length)return;clearTimeout(slow);
+      workouts=new Map();settings={};profile=null;wall='';
+      for(const doc of s.docs){const d=JSON.parse(JSON.stringify(doc.data()));if(doc.id==='settings')settings=d;else if(doc.id==='profile')profile=d;else if(doc.id==='wall')wall=d.data;else workouts.set(doc.id,{...d,id:doc.id})}
+      const first=!ready;ready=true;if(first)$('status').textContent='';
+      $('welcome').hidden=!!profile||cached;
+      // не перерисовываем поле, в котором сейчас печатают
+      if(document.activeElement?.tagName!=='INPUT')render();
+    },()=>{clearTimeout(slow);$('status').textContent='Не удалось загрузить записи. Откройте приложение заново.'});
+  }catch(e){$('status').textContent='Не удалось загрузить записи. Откройте приложение заново.'}
+}
+boot();
+})();
+</script>
+</body></html>
